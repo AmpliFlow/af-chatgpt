@@ -43,13 +43,16 @@ class InventoryTests(unittest.TestCase):
             ]
         }
 
-    def test_compact_catalog_covers_dispatchers_not_underlying_operations(self):
+    def test_global_catalog_covers_tools_not_underlying_operations(self):
         errors, coverage = check_inventory(self.capture, CONTRACT)
         self.assertEqual(errors, [])
         self.assertEqual(coverage["reviewing-project-tasks"]["missing_required_dispatchers"], [])
         self.assertIn("list_projects", coverage["reviewing-project-tasks"]["operations_require_runtime_catalog"])
         self.assertNotIn("list_projects", self.names)
-        self.assertLessEqual(len(self.names), 30)
+        self.assertEqual(set(self.names), {
+            "ampliflow_catalog", "ampliflow_query", "ampliflow_skills", "ampliflow_prepare_change",
+            "commit_ampliflow_change", "commit_destructive_ampliflow_change",
+        })
 
     def test_prefix_without_final_page_fails(self):
         self.capture["pages"].pop()
@@ -57,16 +60,16 @@ class InventoryTests(unittest.TestCase):
         self.assertTrue(any("incomplete" in error for error in errors))
 
     def test_complete_but_filtered_catalog_reports_exact_missing_dispatcher(self):
-        capture = {"pages": [page([name for name in self.names if name != "ampliflow_tasks"])]}
+        capture = {"pages": [page([name for name in self.names if name != "ampliflow_query"])]}
         errors, coverage = check_inventory(capture, CONTRACT)
         self.assertTrue(errors)
-        self.assertEqual(coverage["reviewing-project-tasks"]["missing_required_dispatchers"], ["ampliflow_tasks"])
+        self.assertEqual(coverage["reviewing-project-tasks"]["missing_required_dispatchers"], ["ampliflow_query"])
 
-    def test_optional_dispatcher_absence_is_not_core_failure(self):
-        names = [name for name in self.names if name != "ampliflow_history"]
+    def test_legacy_tools_cannot_substitute_for_global_catalog(self):
+        names = [name for name in self.names if name != "ampliflow_catalog"] + ["ampliflow_tasks"]
         errors, coverage = check_inventory({"pages": [page(names)]}, CONTRACT)
-        self.assertEqual(errors, [])
-        self.assertEqual(coverage["reviewing-checklists"]["missing_optional_dispatchers"], ["ampliflow_history"])
+        self.assertTrue(errors)
+        self.assertEqual(coverage["reviewing-project-tasks"]["missing_required_dispatchers"], ["ampliflow_catalog"])
 
     def test_missing_commit_tool_fails_confirmed_write_inventory(self):
         names = [name for name in self.names if name != "commit_destructive_ampliflow_change"]
@@ -204,10 +207,12 @@ class SkillDiscoveryTests(unittest.TestCase):
             self.assertEqual(skills.validate_dependency(root / "agents" / "openai.yaml"), [])
             text = (root / "SKILL.md").read_text()
             self.assertIn("## MCP normal availability", text)
-            self.assertIn("## Normal operation workflow", text)
+            self.assertIn("## Operation workflow", text)
             self.assertIn('"mode":"catalog"', text)
             self.assertIn('"mode":"describe"', text)
-            self.assertIn('"mode":"query"', text)
+            self.assertIn('"arguments":{}', text)
+            self.assertNotIn('"mode":"query"', text)
+            self.assertIn("get_authenticated_identity", spec["required_operations"])
             self.assertIn("optional_operations", spec)
             for reference in spec.get("references", []):
                 self.assertTrue((root / "references" / reference).is_file())
@@ -234,10 +239,9 @@ class SkillDiscoveryTests(unittest.TestCase):
         self.assertEqual(
             optional,
             {
-                "list_task_comments": "ampliflow_tasks",
-                "list_task_subtasks": "ampliflow_tasks",
-                "list_task_attachments": "ampliflow_tasks",
-                "get_authenticated_identity": "ampliflow_people",
+                "list_task_comments": "ampliflow_query",
+                "list_task_subtasks": "ampliflow_query",
+                "list_task_attachments": "ampliflow_query",
             },
         )
         self.assertIn("at most 5 selected tasks", text)
@@ -261,7 +265,7 @@ class SkillDiscoveryTests(unittest.TestCase):
             path = Path(directory) / "SKILL.md"
             cases = (
                 source + "\n| `get_unknown` | `ampliflow_tasks` | Unsupported |\n",
-                source.replace("| `list_projects` | `ampliflow_projects` |", "| `list_projects` | `ampliflow_tasks` |"),
+                source.replace("| `list_projects` | `ampliflow_query` |", "| `list_projects` | `ampliflow_tasks` |"),
                 source + "\nCall `list_projects`.\n",
             )
             for text in cases:
@@ -319,7 +323,7 @@ class SkillDiscoveryTests(unittest.TestCase):
 
     def test_package_version_marks_coordinated_feature_candidate(self):
         plugin = json.loads((skills.ROOT / "plugin.json").read_text())
-        self.assertEqual(plugin["version"], "0.10.2")
+        self.assertEqual(plugin["version"], "0.11.0")
 
 
 if __name__ == "__main__":

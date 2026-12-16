@@ -4,12 +4,12 @@ Load this reference for checklists, pages, documents, custom lists, news, announ
 
 ## Route
 
-- `ampliflow_checklists`: checklist templates, reusable steps, actual runs, schedules, reports, and lifecycle.
-- `ampliflow_content`: pages, folders, documents, rendering, and editor assets.
-- `ampliflow_custom_lists`: list definitions, fields, items, files, imports, and lifecycle.
-- `ampliflow_communications`: news, comments, reactions, acknowledgements, and announcements.
-- `ampliflow_year_wheels`: year wheels, templates, categories, scheduled items, recurrence, and lifecycle.
-- `ampliflow_history`: audit history after the exact supported record identity is known.
+- Checklists: checklist templates, reusable steps, actual runs, schedules, reports, and lifecycle.
+- Content: pages, folders, documents, rendering, and editor assets.
+- Custom lists: list definitions, fields, items, files, imports, and lifecycle.
+- Communications: news, comments, reactions, acknowledgements, and announcements.
+- Year wheels: year wheels, templates, categories, scheduled items, recurrence, and lifecycle.
+- History: audit history after the exact supported record identity is known.
 
 ## Relationships and order
 

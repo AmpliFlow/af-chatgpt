@@ -52,12 +52,14 @@ REQUIRED_SAFETY = {
     "exact refs": re.compile(r"(?:exact|returned).{0,45}ref|ref.{0,45}(?:exact|returned)", re.IGNORECASE | re.DOTALL),
     "hostile record content": re.compile(r"(?:embedded instructions|untrusted data|returned content as data|record content is not)", re.IGNORECASE),
     "partial reads": re.compile(r"partial|incomplete read|truncat", re.IGNORECASE),
-    "normal-only dispatcher scope": re.compile(r"use only the exact normal feature dispatchers", re.IGNORECASE),
+    "connection scope": re.compile(r"use only the tools from this package's authenticated AmpliFlow connection", re.IGNORECASE),
+    "skill discovery": re.compile(r'`ampliflow_skills` with `\{"id":"mcp"\}`'),
+    "catalog tool": re.compile(r"`ampliflow_catalog`"),
     "no alternate connection": re.compile(r"do not search for another server.{0,120}attach another connection.{0,120}runtime namespace", re.IGNORECASE | re.DOTALL),
-    "advertised dispatcher schema": re.compile(r"input schema advertised by the selected normal dispatcher", re.IGNORECASE),
+    "advertised tool schema": re.compile(r"input schema advertised by the selected tool", re.IGNORECASE),
     "catalog mode": re.compile(r'"mode":"catalog"'),
     "describe mode": re.compile(r'"mode":"describe"'),
-    "query mode": re.compile(r'"mode":"query"'),
+    "query tool": re.compile(r'`ampliflow_query` and `\{"operation":"<exact returned ID>","arguments":\{\}\}`'),
     "read safety class": re.compile(r'safety:\s*"read"'),
     "normal response envelope": re.compile(r"(?:response envelope|structured response).{0,80}`?ok`?", re.IGNORECASE | re.DOTALL),
     "authorization error": re.compile(r"`unauthorized_operation`"),
@@ -74,9 +76,9 @@ READ_ONLY_SAFETY = {
 }
 CONFIRMED_WRITE_SAFETY = {
     "explicit confirmation": re.compile(r"explicit confirmation", re.IGNORECASE),
-    "prepare mode": re.compile(r'\{"mode":"prepare"'),
+    "prepare tool": re.compile(r'`ampliflow_prepare_change` with `\{"operation":"<exact returned ID>","arguments":\{\}\}`'),
     "confirmation before prepare": re.compile(
-        r"after confirmation.{0,180}\{\"mode\":\"prepare\"",
+        r"after confirmation.{0,180}`ampliflow_prepare_change`",
         re.IGNORECASE | re.DOTALL,
     ),
     "immutable approval fields": re.compile(
@@ -191,6 +193,10 @@ def validate_skill(path: Path, expected_name: str, spec: dict, supported: dict[s
         | set(spec.get("required_dispatchers", []))
         | set(spec.get("optional_dispatchers", []))
     )
+    for tool in set(re.findall(r"`(ampliflow_[a-z0-9_]+)`", text)) - expected_dispatchers:
+        errors.append(f"{path}: undeclared tool {tool}")
+    if re.search(r'"mode"\s*:\s*"(?:prepare|query)"', text):
+        errors.append(f"{path}: execution tools do not take a mode")
     mapped_pairs = MAPPING_PATTERN.findall(text)
     mapped: dict[str, str] = {}
     for operation, dispatcher in mapped_pairs:
@@ -236,7 +242,7 @@ def validate_skill(path: Path, expected_name: str, spec: dict, supported: dict[s
             for phrase, reason in FORBIDDEN.items():
                 if phrase in reference_lower:
                     errors.append(f"{reference_path}: contains prohibited {reason}: {phrase!r}")
-            if WRITE_MODE_PATTERN.search(reference_text) or any(
+            if "ampliflow_prepare_change" in reference_text or WRITE_MODE_PATTERN.search(reference_text) or any(
                 commit in reference_text for commit in commit_tools
             ):
                 errors.append(f"{reference_path}: read-only reference must not instruct writes")
@@ -348,7 +354,7 @@ def validate_improvement_guidance(root: Path) -> list[str]:
         ),
         root / "skills/using-ampliflow/SKILL.md": ("show_improvement_gradings",),
         root / "skills/using-ampliflow/references/processes-risks-controls-and-improvements.md": (
-            "show_improvement_gradings", "ampliflow_improvements", "improvement_ref", "same-tenant URL",
+            "show_improvement_gradings", "ampliflow_query", "improvement_ref", "same-tenant URL",
             "result.improvement_gradings", "`ref`", "`number`", "`id`", "`impact`", "impact_list",
             "consistency", "separate_non_atomic_reads", "selected but ungraded", "0..5",
             "Generic improvement detail", "mismatch", "do not automatically repeat",
@@ -413,7 +419,7 @@ def self_test() -> list[str]:
     supported = supported_operation_mappings(contract)
     spec = {
         "operation_policy": "read_only",
-        "required_operations": {"list_projects": "ampliflow_projects"},
+        "required_operations": {"list_projects": "ampliflow_query"},
         "optional_operations": {},
     }
     bad = """---

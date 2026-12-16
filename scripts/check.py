@@ -9,7 +9,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = Path("plugins/ampliflow/tests")
-SKILLS_PIN = "18a94e180be9566d74cf8971ecaab4735297f674504ca7b235368b3063dbe4c4"
+SKILLS_PIN = "6ab458f0e6dea2cad0a5f76cd11ffa06c02a807a0cbdfe5d3ed7ec3d90c9646d"
 
 
 def safe_path(root, path):
@@ -52,7 +52,7 @@ def verify_skill_pin(root):
     if hashlib.sha256(raw).hexdigest() != SKILLS_PIN:
         raise ValueError("ChatGPT skills manifest does not match the reviewed digest")
     manifest = json.loads(raw)
-    if (manifest["schema"], manifest["version"], manifest["host"]) != (1, "0.1.0", "chatgpt"):
+    if (manifest["schema"], manifest["version"], manifest["host"]) != (1, "0.1.1", "chatgpt"):
         raise ValueError("not the pinned ChatGPT skill bundle")
     files = {
         path.relative_to(directory).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()

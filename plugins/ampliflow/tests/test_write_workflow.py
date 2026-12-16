@@ -48,7 +48,7 @@ class WritePolicyTests(unittest.TestCase):
 
     def test_router_contract_covers_confirmation_prepare_commit_and_read_back(self):
         required = (
-            '"mode":"prepare"',
+            'ampliflow_prepare_change',
             "explicit confirmation",
             "plan_token",
             "operation",

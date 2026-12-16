@@ -48,8 +48,6 @@ def beta_files(root):
             else:
                 for old, new in (
                     ("MCP normal availability", "MCP beta availability"),
-                    ("exact normal feature dispatchers", "exact beta feature dispatchers"),
-                    ("selected normal dispatcher", "selected beta dispatcher"),
                 ):
                     text = text.replace(old, new)
             files[path.relative_to(source).as_posix()] = text.encode("utf-8")

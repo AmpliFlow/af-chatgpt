@@ -4,10 +4,10 @@ Load this reference for goals, goal hierarchies, measurements, KPI targets, prog
 
 ## Route
 
-- `ampliflow_goals`: goals, parent-child relationships, measurements, progress values, task lists, and goal or measurement action plans.
-- `ampliflow_kpis`: standalone KPIs, targets, progress, options, and lifecycle.
-- `ampliflow_people`: responsible users or teams when current performance results supply their identities.
-- `ampliflow_projects` or `ampliflow_tasks`: delivery evidence only when an action or task result explicitly links to those records.
+- Goals: goals, parent-child relationships, measurements, progress values, task lists, and goal or measurement action plans.
+- Kpis: standalone KPIs, targets, progress, options, and lifecycle.
+- People: responsible users or teams when current performance results supply their identities.
+- Projects or Tasks: delivery evidence only when an action or task result explicitly links to those records.
 
 ## Relationships and order
 

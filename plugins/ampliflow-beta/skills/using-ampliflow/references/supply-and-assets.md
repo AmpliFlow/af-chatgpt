@@ -4,11 +4,11 @@ Load this reference for suppliers, supplier contacts, items, item types, equipme
 
 ## Route
 
-- `ampliflow_suppliers`: supplier identity, contacts, options, and lifecycle.
-- `ampliflow_items`: item identity, item types, options, and lifecycle.
-- `ampliflow_purchase_orders`: purchase orders, supplier association, lines, line statuses, delivery information, and lifecycle.
-- `ampliflow_equipment`: equipment records, options, and lifecycle.
-- `ampliflow_controls`: control relationships only after equipment or another current result supplies an explicit control link.
+- Suppliers: supplier identity, contacts, options, and lifecycle.
+- Items: item identity, item types, options, and lifecycle.
+- Purchase orders: purchase orders, supplier association, lines, line statuses, delivery information, and lifecycle.
+- Equipment: equipment records, options, and lifecycle.
+- Controls: control relationships only after equipment or another current result supplies an explicit control link.
 
 ## Relationships and order
 

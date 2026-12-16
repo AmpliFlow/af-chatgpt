@@ -4,11 +4,11 @@ Load this reference for projects, project groups, milestones, tasks, collaborati
 
 ## Route
 
-- `ampliflow_projects`: project identity, portfolio and lifecycle, groups, milestones, membership, tags, status updates, discussions, and project-linked pages or files.
-- `ampliflow_tasks`: task identity, assignment, comments, subtasks, attachments, movement, and completion state.
-- `ampliflow_timesheets`: time entries, timers, reports, calendar sources, and matching rules.
-- `ampliflow_content`: page or document detail after a project result supplies an explicit content link.
-- `ampliflow_people`: user or team detail after a current project or task result identifies them.
+- Projects: project identity, portfolio and lifecycle, groups, milestones, membership, tags, status updates, discussions, and project-linked pages or files.
+- Tasks: task identity, assignment, comments, subtasks, attachments, movement, and completion state.
+- Timesheets: time entries, timers, reports, calendar sources, and matching rules.
+- Content: page or document detail after a project result supplies an explicit content link.
+- People: user or team detail after a current project or task result identifies them.
 
 ## Relationships and order
 

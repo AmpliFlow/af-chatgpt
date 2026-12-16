@@ -4,12 +4,12 @@ Load this reference for customers, customer requirements, stakeholders, legislat
 
 ## Route
 
-- `ampliflow_customers`: customer identity, industries, contacts or fields, and lifecycle.
-- `ampliflow_customer_requirements`: requirements, customer association, fulfillment, options, and lifecycle.
-- `ampliflow_stakeholders`: interested parties, interests, influence, options, and lifecycle.
-- `ampliflow_legislation`: legal or regulatory records, classifications, ownership, applicability, and lifecycle.
-- `ampliflow_environment`: environmental aspects, impacts, significance inputs, process links, options, and lifecycle.
-- `ampliflow_processes` or `ampliflow_controls`: process and control context only through explicit returned links.
+- Customers: customer identity, industries, contacts or fields, and lifecycle.
+- Customer requirements: requirements, customer association, fulfillment, options, and lifecycle.
+- Stakeholders: interested parties, interests, influence, options, and lifecycle.
+- Legislation: legal or regulatory records, classifications, ownership, applicability, and lifecycle.
+- Environment: environmental aspects, impacts, significance inputs, process links, options, and lifecycle.
+- Processes or Controls: process and control context only through explicit returned links.
 
 ## Relationships and order
 
@@ -23,7 +23,7 @@ Load this reference for customers, customer requirements, stakeholders, legislat
 
 1. Ask the user to choose legislation, customer requirements, environmental aspects, or a combined review when the intended sources are unclear.
 2. Review at most 10 selected records per source by default. Use the first bounded page, then ask before reading another batch.
-3. Discover the exact list, detail, and option reads from each owning dispatcher's live catalog. Use current tenant option labels before interpreting a field.
+3. Discover the exact list, detail, and option reads from `ampliflow_catalog`. Use current tenant option labels before interpreting a field.
 4. Keep legislation, customer-requirement, and environmental-aspect findings in separate report sections. Do not merge similar wording into one obligation.
 5. Flag missing ownership, applicability, review data, fulfillment evidence, or links only when a successful response returns the relevant field and its value supports that finding. If the field was omitted, redacted, or unreadable, label it "not returned" instead of calling it a gap.
 6. Follow a process, control, customer, or owner link only when the source response returns it. Never infer a control or evidence mapping from similar names.

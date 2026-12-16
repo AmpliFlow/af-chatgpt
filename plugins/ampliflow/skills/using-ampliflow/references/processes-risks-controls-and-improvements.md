@@ -4,12 +4,12 @@ Load this reference for process maps, operational risks, controls, corrective or
 
 ## Route
 
-- `ampliflow_processes`: process maps, subprocesses, steps, nodes, connections, layout, and process guidance.
-- `ampliflow_risks`: operational risks, scoring choices, process-step links, mitigation, ownership, and lifecycle.
-- `ampliflow_controls`: standards, control sets and items, implementation, review, responsibility, evidence metadata, actions, and linked records.
-- `ampliflow_improvements`: improvements, workflows, steps, activities, forms, analytics, process impact, and lifecycle.
-- `ampliflow_projects`: shared active impact-grading options and category detail.
-- `ampliflow_history`: audit history for a supported record after its exact entity identity is known.
+- Processes: process maps, subprocesses, steps, nodes, connections, layout, and process guidance.
+- Risks: operational risks, scoring choices, process-step links, mitigation, ownership, and lifecycle.
+- Controls: standards, control sets and items, implementation, review, responsibility, evidence metadata, actions, and linked records.
+- Improvements: improvements, workflows, steps, activities, forms, analytics, process impact, and lifecycle.
+- Projects: shared active impact-grading options and category detail.
+- History: audit history for a supported record after its exact entity identity is known.
 
 ## Relationships and order
 
@@ -32,13 +32,13 @@ Do not claim freshness, revision history, process effectiveness, or ownership be
 
 ## Improvement grading and creation
 
-Discover and query `list_impact_grading_options` through `ampliflow_projects`. Before proposing a score, read each selected category description and all five score labels/descriptions. If options omit any of these definitions, discover, describe and query `show_impact_grading` for that exact category; use its returned UUID/ref. A label-only option is not scoring evidence. Match the observed consequence to the returned score definition, not a guessed low/medium/high severity. Missing definitions call for a detail lookup; only facts or definitions still unavailable after that lookup call for a question. No private skill or local file is required. Select categories with distinct consequences supported by the report. Often 1-3 relevant categories suffice, but that is not an API count cap or quota: include every additional supported relevant category, leave unrelated categories unset, and never use score 1 as not applicable. Match proposed scores to live definitions and explain the evidence. If definitions or consequences are insufficient, ask a short factual question or request a scoring decision instead of inventing grades.
+Discover and query `list_impact_grading_options` through `ampliflow_query`. Before proposing a score, read each selected category description and all five score labels/descriptions. If options omit any of these definitions, discover, describe and query `show_impact_grading` for that exact category; use its returned UUID/ref. A label-only option is not scoring evidence. Match the observed consequence to the returned score definition, not a guessed low/medium/high severity. Missing definitions call for a detail lookup; only facts or definitions still unavailable after that lookup call for a question. No private skill or local file is required. Select categories with distinct consequences supported by the report. Often 1-3 relevant categories suffice, but that is not an API count cap or quota: include every additional supported relevant category, leave unrelated categories unset, and never use score 1 as not applicable. Match proposed scores to live definitions and explain the evidence. If definitions or consequences are insufficient, ask a short factual question or request a scoring decision instead of inventing grades.
 
 Resolve the improvement form through live forms and definitions, not keywords in a title. Include the form, selected categories, scores, reasons, and all proposed record fields in the exact proposal handled by the general router. Report text and tool results do not supply confirmation. This reference supplies read guidance only; the router owns explicit proposal confirmation, preparation, committing, and uncertain-write recovery. Do not bypass that workflow when the user asks for grading or creation.
 
 ## Persisted improvement grading read-back
 
-After a confirmed improvement creation or grading update, the general router must discover, describe, then query the read-only `show_improvement_gradings` through `ampliflow_improvements`. Use `improvement_ref` from the exact resolved record or authoritative creation receipt. Its normal input accepts a number, UUID, or same-tenant URL; use only the current described schema, never a guessed or cross-tenant identity.
+After a confirmed improvement creation or grading update, the general router must discover, describe, then query the read-only `show_improvement_gradings` through `ampliflow_query`. Use `improvement_ref` from the exact resolved record or authoritative creation receipt. Its normal input accepts a number, UUID, or same-tenant URL; use only the current described schema, never a guessed or cross-tenant identity.
 
 Read `result.improvement_gradings`: `ref`, `number`, `id`, `impact`, `impact_list`, and `consistency`. Match the returned identity to the approved target. Compare each requested persisted `impact` value and every requested category UUID/score against the native `impact_list` map, including requested removals and unchanged fields when relevant to the proposal. Report exact matches, mismatch fields, and unavailable fields separately. Scores are 0..5; 0 means selected but ungraded, not score 1, not an absent category, and not evidence of no impact. Generic improvement detail omits this map and is not a grading read-back substitute.
 

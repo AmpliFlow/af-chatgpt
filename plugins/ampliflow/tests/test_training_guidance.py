@@ -17,7 +17,7 @@ class TrainingGuidanceTests(unittest.TestCase):
         text = (skills.ROOT / "skills/using-ampliflow/references/people-and-training.md").read_text()
         for concept in (
             "native records for planned or completed training sessions and courses",
-            "ampliflow_training_plans", "peopleToBeTrainedList", "logExecuted",
+            "ampliflow_catalog", "peopleToBeTrainedList", "logExecuted",
             "existing user UUID", "Do not create a duplicate user",
             "certificate title", "execution date/time", "participants", "live native status options",
             "create or update", "current participants", "exact replacement",

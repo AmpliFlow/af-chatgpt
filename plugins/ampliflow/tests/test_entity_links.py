@@ -26,15 +26,15 @@ class EntityLinkGuidanceTests(unittest.TestCase):
                 self.assertIn("native UUIDs and required parent", text)
                 target = "references/" if name == "using-ampliflow" else "../using-ampliflow/references/"
                 self.assertIn(f"`{target}{REFERENCE}`", text)
-                field = "required_operations" if name == "reviewing-improvements" else "optional_operations"
-                self.assertEqual(spec[field].get("get_authenticated_identity"), "ampliflow_people")
-                self.assertIn("| `get_authenticated_identity` | `ampliflow_people` |", text)
+                field = "required_operations"
+                self.assertEqual(spec[field].get("get_authenticated_identity"), "ampliflow_query")
+                self.assertIn("| `get_authenticated_identity` | `ampliflow_query` |", text)
                 self.assertEqual(spec["operation_policy"], "confirmed_writes" if name == "using-ampliflow" else "read_only")
 
     def test_frontend_evidence_discovery_and_fallback_boundaries(self):
         text = REFERENCE_PATH.read_text()
         for concept in (
-            "get_authenticated_identity", "ampliflow_people", "catalog", "describe", 'safety: "read"',
+            "get_authenticated_identity", "ampliflow_query", "catalog", "describe", 'safety: "read"',
             "result.authenticated_identity.frontend_context", "base_url", "origin_evidence", "entity_url_templates",
             "tenant_binding", "match", "unknown", "canonical-host proof", "same-origin SPA",
             "development/loopback", "base_url: null", "empty templates", "custom domains and ports",

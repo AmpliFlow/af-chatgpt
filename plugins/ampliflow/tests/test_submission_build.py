@@ -73,7 +73,7 @@ class SubmissionBuildTests(unittest.TestCase):
                     source = self.root / ("LICENSE" if name == "LICENSE" else f"plugins/ampliflow/{name}")
                     self.assertEqual(archive.read(name), source.read_bytes())
             plugin = json.loads(archive.read("plugin.json"))
-            self.assertEqual(plugin["version"], "0.10.2")
+            self.assertEqual(plugin["version"], "0.11.0")
             extension = plugin["extensions"]["com.openai"]
             self.assertEqual(extension["interface"]["shortDescription"], "Manage work in AmpliFlow")
             self.assertEqual(extension["interface"]["supportURL"], "https://www.ampliflow.com/support/")

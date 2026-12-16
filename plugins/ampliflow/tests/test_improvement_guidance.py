@@ -16,8 +16,8 @@ class ImprovementGuidanceTests(unittest.TestCase):
         contract = json.loads(skills.CONTRACT_PATH.read_text())
         spec = contract["skills"]["reviewing-improvements"]
         self.assertEqual(spec["operation_policy"], "read_only")
-        self.assertEqual(spec["required_operations"].get("show_improvement_gradings"), "ampliflow_improvements")
-        self.assertIn("| `show_improvement_gradings` | `ampliflow_improvements` |", skills.IMPROVEMENT_GUIDANCE_PATH.read_text())
+        self.assertEqual(spec["required_operations"].get("show_improvement_gradings"), "ampliflow_query")
+        self.assertIn("| `show_improvement_gradings` | `ampliflow_query` |", skills.IMPROVEMENT_GUIDANCE_PATH.read_text())
 
     def test_wrong_native_readback_dispatcher_is_rejected(self):
         contract = json.loads(skills.CONTRACT_PATH.read_text())
@@ -25,11 +25,11 @@ class ImprovementGuidanceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "SKILL.md"
             path.write_text(source.replace(
-                "| `show_improvement_gradings` | `ampliflow_improvements` |",
+                "| `show_improvement_gradings` | `ampliflow_query` |",
                 "| `show_improvement_gradings` | `ampliflow_projects` |",
             ))
             errors = skills.validate_skill(path, "reviewing-improvements", contract["skills"]["reviewing-improvements"], skills.supported_operation_mappings(contract))
-            self.assertTrue(any("show_improvement_gradings must use ampliflow_improvements" in error for error in errors), errors)
+            self.assertTrue(any("show_improvement_gradings must use ampliflow_query" in error for error in errors), errors)
 
     def test_missing_persisted_grading_or_identity_evidence_is_rejected(self):
         paths = (

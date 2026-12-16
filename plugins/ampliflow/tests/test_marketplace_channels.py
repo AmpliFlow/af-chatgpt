@@ -68,8 +68,6 @@ class MarketplaceChannelTests(unittest.TestCase):
         beta = ROOT / "plugins/ampliflow-beta/skills"
         replacements = (
             ("MCP normal availability", "MCP beta availability"),
-            ("exact normal feature dispatchers", "exact beta feature dispatchers"),
-            ("selected normal dispatcher", "selected beta dispatcher"),
         )
         for path in source.rglob("*.md"):
             expected = path.read_text()
