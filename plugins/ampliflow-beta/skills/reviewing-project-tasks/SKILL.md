@@ -24,6 +24,7 @@ Default to readable Markdown entity links in lists, summaries, and follow-ups wh
 | --- | --- | --- |
 | `get_authenticated_identity` | `ampliflow_query` | Verify the connected tenant and user. Reuse current frontend evidence for links. |
 | `list_projects` | `ampliflow_query` | Resolve the requested project. |
+| `list_project_summaries` | `ampliflow_query` | Resolve a missing parent UUID for task links. |
 | `list_tasks` | `ampliflow_query` | List the selected project's tasks. |
 | `show_task` | `ampliflow_query` | Read due date and focused task detail. |
 | `list_task_comments` | `ampliflow_query` | Read bounded comment evidence for an explicit blocker or dependency question. |
@@ -55,6 +56,7 @@ Default to readable Markdown entity links in lists, summaries, and follow-ups wh
 - [ ] Query operation `list_projects` through `ampliflow_query` to resolve the requested project, unless this conversation already contains an unambiguous current result. If the user has not named a project, ask which one.
 - [ ] When names are ambiguous, show the matching names and ask the user to choose before listing tasks.
 - [ ] Reuse the exact returned project ref. Refs belong to this connected account; row numbers and refs copied from another account are not substitutes.
+- [ ] If a task link needs a missing parent UUID, query operation `list_project_summaries` through `ampliflow_query` with `project_refs` containing only the selected project ref. Use `project_id` only from a row whose `project_ref` matches exactly. If the lookup cannot be scoped or the match is missing or ambiguous, omit the link. Never fetch the full portfolio for a link.
 
 ## Read only the needed task details
 

@@ -4,9 +4,11 @@ Open a new ChatGPT Desktop **Work** conversation and paste this whole document a
 
 ## ChatGPT: start here
 
-Guide the user through a full removal and reimport of the AmpliFlow marketplace, then reinstall and test the plugin. Reply in the user's language. Do not search for or call AmpliFlow during diagnosis. Skip any step the user has already confirmed. Give one short numbered list at a time, one action per line, then wait for the result. Ask for copied text **or** a cropped screenshot of the relevant screen. Tell the user to hide names, emails, customer data, and sign-in details before sharing. If a named button is missing, ask what they see.
+First check the installed channel and version, sign-in status and tool activity using Steps 3–4 without uninstalling. Ask the admin to check the sync report and access for that channel. If only one user is affected, keep the marketplace and troubleshoot that installation. Use Steps 1–2 only if the admin confirms a workspace import problem that a sync cannot fix and approves replacement.
 
-**Start with the account menu.** Give the user these steps and wait for the result:
+Reply in the user's language. Do not call AmpliFlow in this troubleshooting conversation. Have the user run the checks in Step 4 in a separate conversation. Skip any step the user has already confirmed. Give one short numbered list at a time, one action per line, then wait for the result. Ask for copied text **or** a cropped screenshot of the relevant screen. Tell the user to hide names, emails, customer data, and sign-in details before sharing. If a named button is missing, ask what they see.
+
+**If the workspace or source is unclear, start with the account menu.** Give the user these steps and wait for the result:
 
 1. In ChatGPT Desktop, click your profile or workspace icon at the bottom left of the sidebar. Use the account menu, not the ChatGPT/Codex switcher.
 2. If the menu shows a workspace name, check that it is the one where you use AmpliFlow. Select the correct workspace first if you need to switch.
@@ -15,7 +17,7 @@ Guide the user through a full removal and reimport of the AmpliFlow marketplace,
 
 Seeing **Plus**, **ChatGPT**, or **Codex** does not establish how the plugin was installed. If you cannot access workspace settings, ask how AmpliFlow was installed before choosing the next path.
 
-- **Workspace import:** Start with Step 1. If the user is not an admin, give them Steps 1–2 to forward to their workspace admin.
+- **Workspace import:** Ask the admin to check the source, sync errors and access first. Do not delete the marketplace to diagnose missing tools.
 - **Personal install or source unknown:** Follow **If Workspace Settings is missing** below.
 
 ### If Workspace Settings is missing
@@ -24,7 +26,7 @@ Keep this path in ChatGPT Desktop. Do not ask the user to run terminal commands 
 
 1. In ChatGPT Desktop **Work**, click **Plugins**. Copy the AmpliFlow entries and marketplace names you see, or paste a cropped screenshot of that part of the list.
 2. If you find the AmpliFlow marketplace, open it. Tell ChatGPT which controls for adding or removing a marketplace are visible. An **Uninstall** button on a plugin is not a marketplace removal control.
-3. If Desktop offers both marketplace removal and reimport, confirm you can open the add form before removing the old source. Reimport `https://github.com/AmpliFlow/af-chatgpt`, then continue at Step 3 using the new AmpliFlow source. If the add form is missing or disabled, leave the old source in place.
+3. Keep the personal marketplace unless the user confirms a source problem and chooses to replace it. Before removing it, check that Desktop offers both removal and reimport and that you can open the add form. Reimport `https://github.com/AmpliFlow/af-chatgpt`, then continue at Step 3 using the new AmpliFlow source. If the add form is missing or disabled, leave the old source in place.
 4. If your company is supposed to provide AmpliFlow, ask its ChatGPT workspace admin to confirm you are using the intended account and can access the workspace. If this is a personal install and you have no marketplace controls, send the support log to Patrik. There is no verified customer reinstall path from that screen. Do not reset Windows to make missing controls appear.
 
 ## 1. Delete the old marketplace (workspace admin)
@@ -60,10 +62,10 @@ Use these steps if **Import marketplace** says **Enable the GitHub plugin to imp
 
 [OpenAI's marketplace import and deletion guide](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github)
 
-## 3. Reinstall and sign in (Windows user)
+## 3. Check the installation and sign in (Windows user)
 
-1. Save any unsaved work and reopen ChatGPT Desktop. For a managed import, select the same work workspace. If you may lose this conversation, save a short note of the completed steps first.
-2. Click **Plugins > Installed**. If an old AmpliFlow entry remains and you can identify it as the old copy, uninstall it if the option is available. If you cannot tell which copy it is or workspace policy prevents removal, show your admin what remains.
+1. Save any unsaved work and reopen ChatGPT Desktop. For a managed import, select the same workspace. If you may lose this conversation, save a short note of the completed steps first.
+2. Click **Plugins > Installed**. Check the channel and version. If the correct plugin is installed, skip to item 4. After an approved replacement, uninstall only a confirmed old copy. If you cannot tell which copy it is or workspace policy prevents removal, show your admin what remains.
 3. Open **Plugins > Your workspace**. Install the newly imported **AmpliFlow**. Choose **AmpliFlow (Beta Channel)** instead if your admin told you to use Beta. If the workspace installs it automatically, open the new entry under **Installed**.
 4. Open the installed plugin. If there is a gear under **MCP servers**, open it and look under **From plugins**. If a URL is visible, check it against the table. If it differs, stop and paste just the host and path so the admin can check the source. If it is hidden, say **URL not shown**.
 5. Sign in with the intended AmpliFlow account. Use **Authenticate** or **Reconnect** if shown. Beta requires a fresh sign-in. Tell ChatGPT whether sign-in succeeded. If it failed, paste the error text or a cropped screenshot of the error. Never share sign-in screens, full sign-in links, passwords, or codes.
@@ -76,11 +78,11 @@ Use these steps if **Import marketplace** says **Enable the GitHub plugin to imp
 ## 4. Verify the connection (Windows user)
 
 1. Open a new **Work** conversation in the same workspace.
-2. Select the reinstalled AmpliFlow plugin.
+2. Select the installed AmpliFlow plugin. Ask it to load the AmpliFlow `mcp` skill and describe `list_projects` without reading records. Check the activity for `ampliflow_skills` and `ampliflow_catalog`. Sign-in alone does not show that these tools are available.
 3. Send **"What projects do I have? Do not change anything."**
-4. Come back to this conversation and say whether an AmpliFlow tool call completed. If it failed, paste the error text or a cropped screenshot with project names and records hidden.
+4. Come back to this conversation and say whether `ampliflow_query` completed the project read. If it failed, paste the error text or a cropped screenshot with project names and records hidden.
 
-A completed tool call can return zero projects. A plugin mention or an answer without a tool result is unverified.
+A completed project query can return zero projects. A plugin mention or an answer without a tool result is unverified.
 
 **Personal account: plugin installed and signed in, but no tools in Work.** Try the same read once in a new **Chat** conversation with the same plugin selected. We observed a project result in Chat with the production GitHub plugin on Pro, while Work did not return a tool result. Desktop Codex also worked in that test profile. Record each mode separately and check the activity for an actual AmpliFlow call. If Chat works, the user can use it for that read while support investigates Work. This has not been verified for Beta. If neither mode works, give the user the support log. Record the plan, workspace type, install method, channel, URL, test time with time zone, and sanitized error. Do not repeat the reinstall, reset Windows, or recommend a different plan based on this symptom.
 
@@ -93,6 +95,6 @@ Compare with another eligible user or PC in the same workspace, if available. If
 ## ChatGPT: finish with two outputs
 
 1. **Repair steps:** Give a numbered list of what worked or what to do next. Mark each step **User** or **Workspace admin**. If blocked, name the exact person or role that needs to act.
-2. **`ampliflow-chatgpt-support-log.md`:** Create the file or give one copyable Markdown block. Record the channel, Windows/Desktop/plugin versions if known, what was removed, the import result, connection host/path, sign-in result, short sanitized errors, and the Work-mode test result. Mark what you observed versus what the user reported or did not check. Omit raw transcripts, screenshots, personal details, customer records, credentials, and URL query strings. Ask the user to review the log and email it to **patrik@ampliflow.com**. Do not send it yourself.
+2. **`ampliflow-chatgpt-support-log.md`:** Create the file or give one copyable Markdown block. Record the channel, Windows/Desktop/plugin versions if known, what was removed, the import result, connection host/path, sign-in result, skill and catalog activity, short sanitized errors, and the project query result for each mode tested. Mark what you observed versus what the user reported or did not check. Omit raw transcripts, screenshots, personal details, customer records, credentials, and URL query strings. Ask the user to review the log and email it to **patrik@ampliflow.com**. Do not send it yourself.
 
 Give both outputs when the read works, when the user asks to stop, or when the next step requires someone they cannot reach.

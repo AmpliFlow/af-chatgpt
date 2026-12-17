@@ -70,6 +70,18 @@ class WritePolicyTests(unittest.TestCase):
         self.assertEqual(self.validate_text(self.router_text), [])
         self.assertEqual(skills.validate(skills.ROOT), [])
 
+    def test_commit_requires_approval_of_the_returned_plan(self):
+        self.assertIn("`structuredContent.plan`", self.router_text)
+        workflow = self.router_text.split("### Confirmed write operations", 1)[1]
+        prepare = workflow.index("ampliflow_prepare_change")
+        review = workflow.index("prepared action and target")
+        approval = workflow.index("fresh explicit approval")
+        commit = workflow.index(NORMAL_COMMIT)
+        self.assertLess(prepare, review)
+        self.assertLess(review, approval)
+        self.assertLess(approval, commit)
+        self.assertIn("`expires_at`", workflow[approval:commit])
+
     def test_validator_rejects_missing_confirmation_or_approval_field(self):
         cases = (
             (self.router_text.replace("explicit confirmation", "approval"), "explicit confirmation"),

@@ -76,7 +76,7 @@ Flag stored score mismatches, high residual scores, duplicate links, and missing
 
 ## Control sequence
 
-1. Query operation `list_control_standards` through `ampliflow_query`, then select `list_standard_controls` with a returned `version_ref` when standard coverage matters.
+1. When standard coverage matters, query operation `list_control_standards` through `ampliflow_query`. Pass the selected version row's `ref` as `version_ref` to `list_standard_controls`. If the version is ambiguous, ask which one to use.
 2. Query operation `list_control_sets`, then `show_control_set`, through `ampliflow_query` for selected set refs.
 3. Query operation `list_control_items` through `ampliflow_query` with `set_ref` unfiltered for the denominator. Then narrow by `needs_review`, applicability, category, search text, or status when useful. Status values are 0 not started, 1 in progress, 2 implemented, 3 not applicable, and 4 partially implemented.
 4. Query operation `show_control_item` through `ampliflow_query` for selected item refs.

@@ -36,6 +36,7 @@
         "get_authenticated_identity": "ampliflow_query"
       },
       "optional_operations": {
+        "list_project_summaries": "ampliflow_query",
         "list_task_comments": "ampliflow_query",
         "list_task_subtasks": "ampliflow_query",
         "list_task_attachments": "ampliflow_query"

@@ -6,13 +6,13 @@
     "reviewing-goals/agents/openai.yaml": "18477ba60d6887e03cabbba96c5fe89b2a45c42d6ed7af6f23fd90fa05ffb905",
     "reviewing-improvements/SKILL.md": "f798bdec4a4accfcacec4c6672cb04b614b64884825598b3db9b44f641e188a7",
     "reviewing-improvements/agents/openai.yaml": "18477ba60d6887e03cabbba96c5fe89b2a45c42d6ed7af6f23fd90fa05ffb905",
-    "reviewing-project-portfolio/SKILL.md": "1c956519d91172ee05044547cc2c5ee261b93ed17b361874eafe4033aa5cc62c",
+    "reviewing-project-portfolio/SKILL.md": "2fecbcd309c6a7925ed4855f0316e14daa5081b6090312ed3c368b9f386f8f7b",
     "reviewing-project-portfolio/agents/openai.yaml": "18477ba60d6887e03cabbba96c5fe89b2a45c42d6ed7af6f23fd90fa05ffb905",
-    "reviewing-project-tasks/SKILL.md": "d74a135466b8c51ca09fba994e47664e0be6e1d9bb90c35320835e78909d7f30",
+    "reviewing-project-tasks/SKILL.md": "76c8727d64d6f239a4ea8c6c9e92ee3bd153c3e65a3491697558db3450062c2c",
     "reviewing-project-tasks/agents/openai.yaml": "18477ba60d6887e03cabbba96c5fe89b2a45c42d6ed7af6f23fd90fa05ffb905",
-    "reviewing-risks-and-controls/SKILL.md": "0bc698a5e5083ed78e7decb2340233ff135dd7a0a7597f7bb2be7b07d33712f3",
+    "reviewing-risks-and-controls/SKILL.md": "2af94669c49a23cf1a811d91eef352d422c6738701f9f7955cb05fc0af13a9de",
     "reviewing-risks-and-controls/agents/openai.yaml": "18477ba60d6887e03cabbba96c5fe89b2a45c42d6ed7af6f23fd90fa05ffb905",
-    "using-ampliflow/SKILL.md": "737721fee2825b05ec2962f5a00c713a30bfdcb1498df9d07a05aab280a8766b",
+    "using-ampliflow/SKILL.md": "5e295b57b71cc707f3a727c66926c8c52e5e807c0061cec0f0f35a8b02ca94ae",
     "using-ampliflow/agents/openai.yaml": "18477ba60d6887e03cabbba96c5fe89b2a45c42d6ed7af6f23fd90fa05ffb905",
     "using-ampliflow/references/assurance-content-and-planning.md": "88dff40f97211cc7fc69fb6862803cc4724c7e927ea1ca2ef14dc50f95b88048",
     "using-ampliflow/references/context-and-obligations.md": "f9db005ecb39961533c64f3e6910a39410e2990163136e4a3b9d4137f9f3e04b",
@@ -25,5 +25,5 @@
   },
   "host": "chatgpt",
   "schema": 1,
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

@@ -229,8 +229,18 @@ class SkillDiscoveryTests(unittest.TestCase):
     def test_portfolio_reads_are_scoped_to_selected_refs_and_needed_timeline(self):
         text = (skills.ROOT / "skills" / "reviewing-project-portfolio" / "SKILL.md").read_text()
         self.assertIn("with only those selected refs", text)
-        self.assertIn("only when schedule, date exposure, or trend evidence is needed", text)
-        self.assertIn("Otherwise skip it", text)
+        self.assertIn("only when the user asks about schedule, date exposure, or trends", text)
+        self.assertRegex(text, r"list_project_timeline` accepts no filters.*subset, skip")
+        self.assertRegex(text, r"explicitly .*entire accessible portfolio.*list_project_timeline.*arguments: \{\}")
+
+    def test_task_links_require_a_scoped_parent_lookup(self):
+        text = (skills.ROOT / "skills/reviewing-project-tasks/SKILL.md").read_text()
+        self.assertRegex(text, r"list_project_summaries.*`project_refs`.*only the selected project ref")
+        self.assertRegex(text, r"`project_id`.*`project_ref` matches exactly.*omit the link")
+
+    def test_control_version_ref_comes_from_the_selected_standard_row(self):
+        text = (skills.ROOT / "skills/reviewing-risks-and-controls/SKILL.md").read_text()
+        self.assertRegex(text, r"list_control_standards.*`ref` as `version_ref` to `list_standard_controls`")
 
     def test_task_blocker_reads_are_optional_bounded_and_metadata_only(self):
         name = "reviewing-project-tasks"
@@ -239,6 +249,7 @@ class SkillDiscoveryTests(unittest.TestCase):
         self.assertEqual(
             optional,
             {
+                "list_project_summaries": "ampliflow_query",
                 "list_task_comments": "ampliflow_query",
                 "list_task_subtasks": "ampliflow_query",
                 "list_task_attachments": "ampliflow_query",
@@ -323,7 +334,7 @@ class SkillDiscoveryTests(unittest.TestCase):
 
     def test_package_version_marks_coordinated_feature_candidate(self):
         plugin = json.loads((skills.ROOT / "plugin.json").read_text())
-        self.assertEqual(plugin["version"], "0.11.0")
+        self.assertEqual(plugin["version"], "0.11.1")
 
 
 if __name__ == "__main__":

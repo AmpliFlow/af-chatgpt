@@ -58,7 +58,7 @@ Default to readable Markdown entity links in lists, summaries, and follow-ups wh
 
 1. Query operation `list_projects` through `ampliflow_query`. Use its favorite-only argument only when the user asks for favorites and the described schema provides it. Select at most 10 exact project refs before broader reads.
 2. Query operation `list_project_summaries` through `ampliflow_query` with only those selected refs. If the current schema cannot bound the request to selected refs, report summary evidence unavailable instead of reading the full portfolio.
-3. Query operation `list_project_timeline` through `ampliflow_query` with only the selected refs and only when schedule, date exposure, or trend evidence is needed. Otherwise skip it.
+3. `list_project_timeline` accepts no filters and can include archived projects. For a subset, skip the timeline and report that scoped schedule evidence is unavailable if requested. Only when the user explicitly requests or approves a timeline for the entire accessible portfolio, query operation `list_project_timeline` through `ampliflow_query` with `arguments: {}`.
 4. Correlate results by the exact project ref. Do not treat a row position as a ref.
 5. For projects in scope, query operations `show_project_workspace_summary` and `show_latest_project_status_update` through `ampliflow_query` with `project_ref`.
 6. Query operation `list_project_status_updates` through `ampliflow_query` only when history or trend matters. Keep the requested limit small.
