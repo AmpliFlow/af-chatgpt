@@ -1,7 +1,0 @@
-dependencies:
-  tools:
-    - type: "mcp"
-      value: "ampliflow-beta"
-      description: "Read AmpliFlow management-system records"
-      transport: "streamable_http"
-      url: "https://mcp.ampliflow.com/mcp-beta"
